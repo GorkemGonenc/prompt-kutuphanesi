@@ -28,9 +28,16 @@ ESLint/typescript-eslint EKLEME (TS 7 ile çakışır).
 - LocalStorage ve içe aktarılan JSON güvenilmez: her zaman `decodeEnvelope` (Zod) üzerinden.
 - **Yeni npm paketi eklemeden önce kullanıcıya sor.** Eklenirse: npmjs'de indirme sayısı, repo ve yaşı kontrol et; `.npmrc` içindeki `min-release-age=7` kuralına uy.
 - Sır/API anahtarı yok; `VITE_*` içine hiçbir şey koyma.
-- `vercel.json` içindeki güvenlik başlıklarını gevşetme. CSP şu an Report-Only; konsolda ihlal yoksa `Content-Security-Policy`'ye çevrilecek.
+- `vercel.json` içindeki güvenlik başlıklarını gevşetme. CSP zorunlu modda (`script-src 'self'`, `style-src 'self'`); satır içi stil/betik ve `eval` çalışmaz.
 - `.claude/`, `.vscode/`, `.github/workflows/`, `package.json` ve lockfile değişikliklerini commit öncesi kullanıcıya göster.
 - CI'da `pull_request_target` kullanma; action'lar commit SHA ile sabit.
+
+## Erişilebilirlik
+
+- Odak göstergesini kapatma: `outline-none` yasak (`check:patterns` yakalar). Odak stili `index.css` içinde.
+- Her sayfa bileşeni `useDocumentTitle(...)` ile sekme başlığını koyar; sayfa değişince odak `App.tsx` tarafından h1'e taşınır.
+- Form alanının her zaman görünür bir etiketi olur; ek bilgi `aria-describedby` ile bağlanır. Durum mesajları `role="status"`, hatalar `role="alert"`.
+- Yeni metin/zemin çifti en az 4,5:1, simge ve kontrol sınırı en az 3:1 kontrast.
 
 ## Stil
 

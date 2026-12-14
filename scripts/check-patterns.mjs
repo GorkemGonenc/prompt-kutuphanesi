@@ -1,4 +1,4 @@
-// Yasaklı kalıp taraması: ham HTML ve dinamik kod çalıştırma src/ içinde kullanılamaz.
+// Yasaklı kalıp taraması: ham HTML, dinamik kod çalıştırma ve odak göstergesini kapatan sınıf src/ içinde kullanılamaz.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -12,6 +12,8 @@ const FORBIDDEN = [
   /new\s+Function\s*\(/,
   /setTimeout\(\s*['"`]/,
   /setInterval\(\s*['"`]/,
+  // Erişilebilirlik: klavye odağı her zaman görünür kalmalı (WCAG 2.4.7).
+  /\boutline-none\b/,
 ]
 
 const files = []
@@ -19,7 +21,7 @@ const walk = (dir) => {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name)
     if (statSync(p).isDirectory()) walk(p)
-    else if (/\.(ts|tsx|js|jsx)$/.test(name) && !/\.test\./.test(name)) files.push(p)
+    else if (/\.(ts|tsx|js|jsx|css)$/.test(name) && !/\.test\./.test(name)) files.push(p)
   }
 }
 walk('src')
