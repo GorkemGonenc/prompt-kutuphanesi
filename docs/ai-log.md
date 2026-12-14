@@ -25,3 +25,17 @@ README'deki "Yapay zekayı nasıl kullandım" bölümü bu günlükten derlenir.
   - Örnek prompt metni yasaklı kalıp taramasına takıldı (metinde `dangerouslySetInnerHTML` sözcüğü geçiyordu); metin değiştirildi.
 - **Doğrulama:** `npm run check` (oxlint, yasaklı kalıp taraması, 44 test, build). Başsız Chrome ile ekran görüntüleri ve uçtan uca akış: yeni prompt → kaydet → doldur → panoya kopyala → sayfayı yenile → kullanım sayacı 1, etiket filtresi ve 404 sayfası.
 - **Tedarik zinciri:** Paketler `npm install --before=<7 gün önce>` ile kuruldu; kilit dosyasında bir haftadan yeni sürüm yok.
+
+## Oturum 4 (14 Aralık 2026): GitHub, Vercel ve CSP
+
+- **Araç:** Claude (bulut çalışma alanı: terminal, npm, git; Claude masaüstü uygulamasının yerleşik tarayıcısı)
+- **Yapılanlar:**
+  - Teslim edilen zip açıldı, `npm ci` ve `npm run check` temiz geçti (44 test).
+  - Commit yazarı, kişisel e-posta açığa çıkmasın diye GitHub'ın `noreply` adresine çevrildi; tarihler ve 11 commit korundu.
+  - Public `GorkemGonenc/prompt-kutuphanesi` reposu açıldı ve yüklendi; GitHub Actions CI yeşil.
+  - Vercel Hobby projesi bağlandı (Vite ön ayarı); `main`'e her push otomatik yayınlanıyor.
+- **Yanlış çıkanlar ve düzeltmeler:**
+  - Canlı sitede Report-Only CSP, her sayfa yüklemesinde `unsafe-eval` ihlali raporladı. Kaynak Zod 4'tü: hızlı doğrulama yolu için `new Function("")` deniyor. `z.config({ jitless: true })` eklendi, bunu koruyan bir test yazıldı (45 test). Yeniden yayından sonra dört ekranda da konsol temizdi.
+  - `upgrade-insecure-requests` yönergesi Report-Only modunda yok sayılıyor uyarısı, CSP zorunlu moda alınınca kendiliğinden kalktı.
+  - Vercel'in GitHub uygulamasını kuran açılır pencere tarayıcıda engellendi; kurulum GitHub'daki uygulama sayfasından, yalnızca bu repo seçilerek yapıldı.
+- **Doğrulama:** `npm run check`; canlı sitede Kütüphane, Editör, Doldur-kopyala ve Koleksiyonlar ekranlarında konsol ve ağ istekleri; yanıt başlıklarında zorunlu CSP.
