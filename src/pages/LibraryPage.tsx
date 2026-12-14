@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Dot, StarIcon } from '../components/ui'
 import { parseTemplate } from '../lib/template'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { allTags, filterPrompts, type PromptFilter, type SortKey } from '../lib/utils'
 import { useLibrary } from '../store/library'
 
@@ -17,6 +18,7 @@ export function LibraryPage() {
   const toggleFavorite = useLibrary((s) => s.toggleFavorite)
   const loadSamples = useLibrary((s) => s.loadSamples)
   const [params, setParams] = useSearchParams()
+  useDocumentTitle('Kütüphane')
 
   // Filtreler URL'de tutulur: sayfa yenilense ya da link paylaşılsa da korunur.
   const filter: PromptFilter = {
@@ -168,7 +170,7 @@ export function LibraryPage() {
                     onClick={() => toggleFavorite(p.id)}
                     aria-pressed={p.favorite}
                     aria-label={p.favorite ? `${p.title} favorilerden çıkar` : `${p.title} favorilere ekle`}
-                    className={`mt-0.5 self-start ${p.favorite ? 'text-mark-strong' : 'text-line hover:text-ink-soft'}`}
+                    className={`mt-0.5 self-start rounded-sm ${p.favorite ? '' : 'text-ink-soft/70 hover:text-ink'}`}
                   >
                     <StarIcon filled={p.favorite} />
                   </button>

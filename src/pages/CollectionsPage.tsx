@@ -3,6 +3,7 @@ import { ConfirmButton, Dot } from '../components/ui'
 import { COLOR_CLASS, COLOR_LABEL } from '../lib/colors'
 import { COLLECTION_COLORS, LIMITS, type Collection, type CollectionColor, type LibraryData } from '../lib/schema'
 import { decodeEnvelope, encodeEnvelope, MAX_IMPORT_BYTES } from '../lib/storage'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { downloadText } from '../lib/utils'
 import { useLibrary } from '../store/library'
 
@@ -13,7 +14,7 @@ function ColorPicker({ value, onChange, name }: { value: CollectionColor; onChan
       {COLLECTION_COLORS.map((c) => (
         <label key={c} className="cursor-pointer" title={COLOR_LABEL[c]}>
           <input type="radio" name={name} value={c} checked={value === c} onChange={() => onChange(c)} className="peer sr-only" />
-          <span className={`block size-6 rounded-full ring-offset-2 peer-checked:ring-2 peer-checked:ring-ink peer-focus-visible:ring-2 peer-focus-visible:ring-mark-strong ${COLOR_CLASS[c]}`} />
+          <span className={`block size-6 rounded-full ring-offset-2 peer-checked:ring-2 peer-checked:ring-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[5px] peer-focus-visible:outline-ink ${COLOR_CLASS[c]}`} />
           <span className="sr-only">{COLOR_LABEL[c]}</span>
         </label>
       ))}
@@ -82,6 +83,7 @@ export function CollectionsPage() {
   const importLibrary = useLibrary((s) => s.importLibrary)
   const loadSamples = useLibrary((s) => s.loadSamples)
   const resetAll = useLibrary((s) => s.resetAll)
+  useDocumentTitle('Koleksiyonlar ve yedek')
 
   const [name, setName] = useState('')
   const [color, setColor] = useState<CollectionColor>('indigo')

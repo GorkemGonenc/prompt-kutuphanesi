@@ -27,9 +27,20 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /*
+   * Odak göstergesi: koyu mürekkep çerçeve + aradaki boşlukta fosforlu sarı halka.
+   * Tek başına sarı, beyaz zeminde 3:1 kontrastı tutturmuyordu (WCAG 1.4.11).
+   */
   :focus-visible {
-    outline: 3px solid var(--color-mark-strong);
+    outline: 3px solid var(--color-ink);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-mark);
+  }
+
+  /* Sayfa geçişinde programla odaklanan başlıklar çerçeve göstermez. */
+  [tabindex="-1"]:focus {
+    outline: none;
+    box-shadow: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -55,7 +66,7 @@
   @apply btn border border-danger/30 bg-surface text-danger hover:bg-danger hover:text-white;
 }
 @utility field {
-  @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-soft/60 focus:border-ink focus:outline-none;
+  @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-soft/80 focus:border-ink;
 }
 @utility label {
   @apply mb-1 block text-sm font-medium text-ink;

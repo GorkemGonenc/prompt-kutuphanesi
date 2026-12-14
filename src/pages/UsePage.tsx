@@ -3,14 +3,16 @@ import { Link, useParams } from 'react-router'
 import { TemplatePreview } from '../components/TemplatePreview'
 import { Dot, StarIcon } from '../components/ui'
 import { initialValues, missingVariables, parseTemplate, renderTemplate, type VariableDef, type VariableValues } from '../lib/template'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { copyText, formatDate } from '../lib/utils'
 import { useLibrary } from '../store/library'
 import { NotFoundPage } from './NotFoundPage'
 
 type CopyState = 'idle' | 'copied' | 'manual'
 
-function VariableField({ v, value, onChange }: { v: VariableDef; value: string; onChange: (value: string) => void }) {
-  const id = `alan-${v.name.replace(/\s+/g, '-')}`
+function VariableField({ v, index, value, onChange }: { v: VariableDef; index: number; value: string; onChange: (value: string) => void }) {
+  // Sıra numarasıyla: "a b" ve "a-b" gibi farklı adlar aynı id'ye düşmesin.
+  const id = `alan-${index}`
   return (
     <div>
       <label htmlFor={id} className="label">
@@ -48,8 +50,14 @@ function UseView({ id }: { id: string | undefined }) {
   const [copyState, setCopyState] = useState<CopyState>('idle')
   const manualRef = useRef<HTMLTextAreaElement>(null)
 
+  useDocumentTitle(prompt?.title)
+
   useEffect(() => {
-    if (copyState === 'manual') manualRef.current?.select()
+    if (copyState === 'manual') {
+      // Odak da taşınır ki klavye kullanıcısı doğrudan Ctrl+C yapabilsin.
+      manualRef.current?.focus()
+      manualRef.current?.select()
+    }
     if (copyState !== 'copied') return
     const t = setTimeout(() => setCopyState('idle'), 2500)
     return () => clearTimeout(t)
@@ -110,10 +118,11 @@ function UseView({ id }: { id: string | undefined }) {
             <p className="text-sm text-ink-soft">Bu promptta değişken yok; olduğu gibi kopyalayabilirsiniz.</p>
           ) : (
             <>
-              {parsed.variables.map((v) => (
+              {parsed.variables.map((v, i) => (
                 <VariableField
                   key={v.name}
                   v={v}
+                  index={i}
                   value={values[v.name] ?? ''}
                   onChange={(value) => setValues((prev) => ({ ...prev, [v.name]: value }))}
                 />
@@ -136,6 +145,10 @@ function UseView({ id }: { id: string | undefined }) {
             <button type="button" className="btn-primary ml-auto" onClick={onCopy}>
               {copyState === 'copied' ? 'Kopyalandı' : 'Panoya kopyala'}
             </button>
+            {/* Odaktaki düğmenin metin değişimi her ekran okuyucuda duyurulmaz; ayrı durum bölgesi. */}
+            <p role="status" className="sr-only">
+              {copyState === 'copied' ? 'Sonuç panoya kopyalandı.' : ''}
+            </p>
           </div>
           <div className="p-4">
             <TemplatePreview parsed={parsed} values={values} />

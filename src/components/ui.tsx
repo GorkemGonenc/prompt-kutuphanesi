@@ -41,9 +41,10 @@ export function ConfirmButton({
   )
 }
 
+/** Dolu yıldız: sarı dolgu + mürekkep kontur (sarı tek başına beyazda 3:1 kontrastı tutturmuyor). */
 export function StarIcon({ filled }: { filled: boolean }) {
   return (
-    <svg viewBox="0 0 20 20" aria-hidden className="size-5" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5">
+    <svg viewBox="0 0 20 20" aria-hidden className={`size-5 ${filled ? 'fill-mark-strong stroke-ink' : 'fill-none stroke-current'}`} strokeWidth="1.5">
       <path d="M10 2.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1L10 14.3l-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z" strokeLinejoin="round" />
     </svg>
   )

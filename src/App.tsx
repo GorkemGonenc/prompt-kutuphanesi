@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { Link, NavLink, Route, Routes } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import { STORAGE_KEY } from './lib/storage'
 import { CollectionsPage } from './pages/CollectionsPage'
 import { EditorPage } from './pages/EditorPage'
@@ -24,6 +24,21 @@ export default function App() {
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
   }, [reloadFromStorage])
+
+  // Sayfa değişince odağı yeni sayfanın başlığına taşı; ekran okuyucu yeni ekranı duyurur,
+  // klavye kullanıcısı sayfanın başından devam eder. Yalnızca yol değişince (filtreler hariç).
+  const { pathname } = useLocation()
+  const previousPath = useRef(pathname)
+  useEffect(() => {
+    if (previousPath.current === pathname) return
+    previousPath.current = pathname
+    window.scrollTo(0, 0)
+    const heading = document.querySelector<HTMLElement>('#icerik h1')
+    if (heading) {
+      heading.tabIndex = -1
+      heading.focus({ preventScroll: true })
+    }
+  }, [pathname])
 
   return (
     <div className="min-h-screen">

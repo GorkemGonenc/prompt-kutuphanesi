@@ -1,6 +1,8 @@
 import { Link } from 'react-router'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function NotFoundPage({ message = 'Aradığınız sayfa yok.' }: { message?: string }) {
+  useDocumentTitle('Bulunamadı')
   return (
     <section className="mx-auto max-w-lg py-16 text-center">
       <h1 className="text-2xl font-bold">Bulunamadı</h1>

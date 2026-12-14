@@ -4,6 +4,7 @@ import { TemplatePreview } from '../components/TemplatePreview'
 import { ConfirmButton } from '../components/ui'
 import { LIMITS } from '../lib/schema'
 import { parseTemplate, type VariableKind } from '../lib/template'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { useLibrary } from '../store/library'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -43,6 +44,7 @@ function EditorForm({ id }: { id: string | undefined }) {
   const [error, setError] = useState<string | null>(null)
 
   const parsed = useMemo(() => parseTemplate(body), [body])
+  useDocumentTitle(!id ? 'Yeni prompt' : existing ? `Düzenle: ${existing.title}` : undefined)
 
   if (id && !existing) return <NotFoundPage message="Düzenlemek istediğiniz prompt bulunamadı. Silinmiş olabilir." />
 
@@ -105,21 +107,25 @@ function EditorForm({ id }: { id: string | undefined }) {
           </label>
         </div>
 
-        <label className="block">
-          <span className="label">Prompt metni</span>
-          <textarea
-            className="field min-h-72 resize-y font-doc text-[1.02rem] leading-7"
-            value={body}
-            maxLength={LIMITS.body}
-            required
-            spellCheck={false}
-            placeholder={'ör. {{alıcı}} kişisine {{konu}} hakkında {{ton:resmi|samimi}} bir e-posta yaz.'}
-            onChange={(e) => setBody(e.target.value)}
-          />
-          <span className="mt-1 block text-right text-xs text-ink-soft">
-            {body.length.toLocaleString('tr-TR')} / {LIMITS.body.toLocaleString('tr-TR')}
-          </span>
-        </label>
+        <div>
+          <label className="block">
+            <span className="label">Prompt metni</span>
+            <textarea
+              className="field min-h-72 resize-y font-doc text-[1.02rem] leading-7"
+              value={body}
+              maxLength={LIMITS.body}
+              required
+              spellCheck={false}
+              aria-describedby="govde-sayac"
+              placeholder={'ör. {{alıcı}} kişisine {{konu}} hakkında {{ton:resmi|samimi}} bir e-posta yaz.'}
+              onChange={(e) => setBody(e.target.value)}
+            />
+          </label>
+          {/* Sayaç etiketin dışında: alan adı "Prompt metni" olarak okunur, sayaç açıklama olarak. */}
+          <p id="govde-sayac" className="mt-1 text-right text-xs text-ink-soft">
+            {body.length.toLocaleString('tr-TR')} / {LIMITS.body.toLocaleString('tr-TR')} karakter
+          </p>
+        </div>
 
         {error && (
           <p role="alert" className="rounded-md border border-danger/30 bg-danger/8 px-3 py-2 text-sm text-danger">
@@ -195,7 +201,7 @@ function EditorForm({ id }: { id: string | undefined }) {
         {body.trim() && (
           <section className="rounded-lg border border-line bg-surface p-4">
             <h2 className="mb-2 font-semibold">Önizleme</h2>
-            <TemplatePreview parsed={parsed} className="max-h-64 overflow-auto text-sm" />
+            <TemplatePreview parsed={parsed} className="max-h-64 overflow-auto text-sm" scrollLabel="Önizleme metni" />
           </section>
         )}
       </aside>
