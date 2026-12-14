@@ -109,6 +109,10 @@ Otomatik puan erişilebilirliğin yalnızca bir kısmını ölçtüğü için ay
 
 Geliştirmede Claude kullandım: planlama ve araştırma Claude Projects'te; kodlama, test, GitHub'a yükleme ve Vercel yayını Claude'un bulut çalışma alanında (terminal + tarayıcı) yapıldı. Asistanın uyduğu kurallar repodaki `CLAUDE.md` dosyasında. Ayrıntılı günlük: [`docs/ai-log.md`](docs/ai-log.md).
 
+Son olarak repo kendi bilgisayarımda VS Code'da Claude Code eklentisiyle açıldı. Eklenti `CLAUDE.md` kurallarını okudu ve `npm run check`'i çalıştırdı: lint temiz, yasaklı kalıp taraması ihlalsiz, 46/46 test geçti, build başarılı.
+
+![VS Code'da Claude Code eklentisi: solda proje dosyaları, ortada CLAUDE.md, sağda eklentinin npm run check özeti (46/46 test geçti, build başarılı)](docs/ekran-ide.png)
+
 | Aşama | Ne için | Ne yanlış çıktı, nasıl doğruladım |
 |---|---|---|
 | Fikir ve planlama | Proje seçenekleri, ekranlar, veri modeli | Beş aday karşılaştırıldı; seçim yönerge maddelerine göre kontrol edildi |
@@ -119,6 +123,7 @@ Geliştirmede Claude kullandım: planlama ve araştırma Claude Projects'te; kod
 | Yayın ve güvenlik | GitHub, Vercel, CSP | Canlı sitede Report-Only CSP, Zod'un `new Function` denemesini yakaladı; `z.config({ jitless: true })` ile giderildi, sonra CSP zorunlu yapıldı |
 | Kalite kontrolü | Lighthouse, axe-core, klavye testi | Lighthouse 100 verirken axe ve klavye testi gerçek sorunlar buldu: form alanlarında odak çerçevesi kapalıydı, sarı odak çizgisi beyazda okunmuyordu, sayfa geçişinde odak kayboluyordu. Düzeltildi ve test eklendi |
 | Dokümantasyon | README, demo GIF, ekran görüntüleri | Görüntüler başsız Chrome ile üretildi; README günlükten derlendi ve elle gözden geçirildi |
+| IDE doğrulaması | VS Code + Claude Code eklentisi | Eklenti `CLAUDE.md`'yi okuyup `npm run check`'i yerel makinede çalıştırdı; bulutta geçen kontroller yerelde de geçti (46/46) |
 
 ## Yönerge karşılaştırması
 
@@ -127,11 +132,11 @@ Geliştirmede Claude kullandım: planlama ve araştırma Claude Projects'te; kod
 | Modern JS kütüphanesi veya çatısı | React 19, Vite 8 `react-ts` şablonuyla kuruldu |
 | Veriler LocalStorage'da | `src/lib/storage.ts` (Zod doğrulamalı, sürümlü) |
 | En az bir yapay zeka asistanı | Claude (ayrıntılar yukarıda ve `docs/ai-log.md`) |
-| Yapay zeka eklentili IDE | Kod Claude'un bulut çalışma alanında yazıldı; repo, `CLAUDE.md` kurallarıyla VS Code + Claude Code eklentisinde açılmaya hazır |
+| Yapay zeka eklentili IDE | VS Code + Claude Code eklentisi: repo yerelde açıldı, eklenti `CLAUDE.md`'yi okuyup `npm run check`'i çalıştırdı ([`docs/ekran-ide.png`](docs/ekran-ide.png)). Kodun çoğu Claude'un bulut çalışma alanında yazıldı |
 | Tailwind CSS, Bootstrap 5 veya saf CSS | Tailwind CSS 4 |
 | Fikir, ekranlar ve veri modeli yapay zekayla planlandı | `docs/ai-log.md` Oturum 1 ve 2–3 |
 | Bileşen üretimi, hata ayıklama, stil önerisi | Yukarıdaki tablo ve günlükteki "yanlış çıkanlar" bölümleri |
-| En az 1 ekran görüntüsü | 4 ekran görüntüsü + demo GIF |
+| En az 1 ekran görüntüsü | 4 uygulama ekran görüntüsü + IDE ekran görüntüsü + demo GIF |
 | README: açıklama, kurulum, teknolojiler, yapay zeka kullanımı | Bu dosya |
 | Public GitHub deposu | [github.com/GorkemGonenc/prompt-kutuphanesi](https://github.com/GorkemGonenc/prompt-kutuphanesi) |
 | Netlify, Vercel veya benzerinde canlı yayın | [prompt-kutuphanesi.vercel.app](https://prompt-kutuphanesi.vercel.app) |

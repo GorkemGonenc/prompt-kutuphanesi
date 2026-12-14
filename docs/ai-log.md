@@ -54,3 +54,11 @@ README'deki "Yapay zekayı nasıl kullandım" bölümü bu günlükten derlenir.
   - axe, silme onayı düğmesinde kontrast hatası raporladı; inceleyince fare üzerindeyken renk geçişinin ortasında ölçüm yapıldığı görüldü. Geçiş bitince kontrast 6,5:1; test fareyi uzaklaştırıp bekleyecek şekilde düzeltildi.
   - Ekran görüntüsü betiği zorunlu CSP'ye takıldı (satır içi stil engellendi). Bu CSP'nin çalıştığını da gösterdi; test tarayıcısında CSP yalnızca görüntü alma için atlandı.
 - **Doğrulama:** `npm run check` (46 test). axe-core 12 ekran/durumda 0 ihlal. Klavyeyle uçtan uca akış: panoya doğru metin kopyalandı, durum duyuruldu, konsol temiz. Canlı sitede PageSpeed Insights mobil ve masaüstü 100/100/100/100.
+
+## Oturum 6 (14 Aralık 2026): VS Code + Claude Code eklentisiyle doğrulama
+
+- **Araç:** VS Code + Claude Code eklentisi (Windows, yerel makine; Opus 5.5)
+- **Yapılanlar:** Repo GitHub'dan yerel makineye klonlandı, `npm ci` ile bağımlılıklar kuruldu (0 güvenlik açığı). Klasör VS Code'da açıldı.
+- **İstem:** "CLAUDE.md'yi oku, npm run check çalıştır ve sonucu özetle."
+- **Sonuç:** Eklenti kuralları doğru özetledi (tek storage modülü, yasaklı kalıplar, odak göstergesi, "bitti" demeden önce `npm run check`). Kontroller: oxlint temiz, yasaklı kalıp taraması 19 dosyada ihlalsiz, 4 dosyada 46/46 test geçti, build başarılı (206 modül).
+- **Doğrulama:** Bulut çalışma alanında geçen kontroller farklı bir işletim sisteminde (Windows) ve temiz kurulumda da geçti; kilit dosyası ve kurulum adımları başka makinede tekrarlanabilir. Kanıt: `docs/ekran-ide.png`.
