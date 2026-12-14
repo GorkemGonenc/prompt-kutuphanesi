@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { z } from 'zod'
 import { SAMPLE_LIBRARY } from '../data/samples'
 import type { LibraryData } from './schema'
 import {
@@ -29,6 +30,10 @@ class MemoryStorage implements StorageLike {
 const sample: LibraryData = structuredClone(SAMPLE_LIBRARY)
 
 describe('storage', () => {
+  it('Zod JIT kapalı: sıkı CSP altında eval denemesi yapılmaz', () => {
+    expect(z.config().jitless).toBe(true)
+  })
+
   it('boş depoda "empty" döner', () => {
     expect(loadLibrary(new MemoryStorage())).toEqual({ status: 'empty' })
   })

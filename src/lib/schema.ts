@@ -1,5 +1,9 @@
 import { z } from 'zod'
 
+// Zod 4 hızlı yol için `new Function` dener. Sıkı CSP (`script-src 'self'`) bunu engeller ve konsola
+// ihlal raporu düşer. JIT kapalıyken doğrulama sonucu aynıdır; yalnızca derlenmiş hızlı yol kullanılmaz.
+z.config({ jitless: true })
+
 /** Kalıcı veri şemaları. LocalStorage ve içe aktarılan JSON bu şemalardan geçmeden kullanılmaz. */
 
 export const LIMITS = {
