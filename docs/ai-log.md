@@ -39,3 +39,18 @@ README'deki "Yapay zekayı nasıl kullandım" bölümü bu günlükten derlenir.
   - `upgrade-insecure-requests` yönergesi Report-Only modunda yok sayılıyor uyarısı, CSP zorunlu moda alınınca kendiliğinden kalktı.
   - Vercel'in GitHub uygulamasını kuran açılır pencere tarayıcıda engellendi; kurulum GitHub'daki uygulama sayfasından, yalnızca bu repo seçilerek yapıldı.
 - **Doğrulama:** `npm run check`; canlı sitede Kütüphane, Editör, Doldur-kopyala ve Koleksiyonlar ekranlarında konsol ve ağ istekleri; yanıt başlıklarında zorunlu CSP.
+
+## Oturum 5 (14 Aralık 2026): Performans, erişilebilirlik ve teslim
+
+- **Araç:** Claude (bulut çalışma alanı: terminal, başsız Chrome + Playwright, Lighthouse 13, axe-core; Claude masaüstü uygulamasının yerleşik tarayıcısında PageSpeed Insights)
+- **İstemler:**
+  - "Dört ekranı mobil ve masaüstünde Lighthouse ile ölç, 90'ın altındaki maddeleri düzelt."
+  - "axe-core ile ekranları farklı durumlarda tara; klavyeyle yeni prompt → doldur → kopyala akışını fare olmadan dene, her adımda odak göstergesinin görünür olduğunu doğrula."
+  - "Demo GIF'i ve ekran görüntülerini canlı arayüzden üret; README'yi yönerge maddeleriyle karşılaştırarak bitir."
+- **Yanlış çıkanlar ve düzeltmeler:**
+  - Lighthouse yalnızca SEO'da 91 verdi: SPA yönlendirmesi `/robots.txt` isteğine `index.html` döndürüyordu. `public/robots.txt` eklendi, dört skor da 100 oldu.
+  - Lighthouse erişilebilirlikte 100 verdiği hâlde axe ve klavye testi gerçek sorunlar buldu: form alanlarında `focus:outline-none` odak çerçevesini kapatıyordu; sarı odak çizgisi beyaz zeminde 1,6:1 kontrastla okunmuyordu; sayfa değişince odak kayboluyor ve sekme başlığı hep aynı kalıyordu; editördeki kaydırılabilir önizlemeye klavyeyle ulaşılamıyordu; boş favori yıldızı neredeyse görünmüyordu.
+  - Düzeltmeler: mürekkep + sarı iç halkalı odak çerçevesi, `useDocumentTitle`, sayfa geçişinde odağın h1'e taşınması, odaklanabilir önizleme bölgesi, kopyalama için ayrı `role="status"` duyurusu, elle kopyalama alanına odak, karakter sayacının `aria-describedby` ile bağlanması. `outline-none` yasaklı kalıp taramasına eklendi ki sorun geri gelmesin.
+  - axe, silme onayı düğmesinde kontrast hatası raporladı; inceleyince fare üzerindeyken renk geçişinin ortasında ölçüm yapıldığı görüldü. Geçiş bitince kontrast 6,5:1; test fareyi uzaklaştırıp bekleyecek şekilde düzeltildi.
+  - Ekran görüntüsü betiği zorunlu CSP'ye takıldı (satır içi stil engellendi). Bu CSP'nin çalıştığını da gösterdi; test tarayıcısında CSP yalnızca görüntü alma için atlandı.
+- **Doğrulama:** `npm run check` (46 test). axe-core 12 ekran/durumda 0 ihlal. Klavyeyle uçtan uca akış: panoya doğru metin kopyalandı, durum duyuruldu, konsol temiz. Canlı sitede PageSpeed Insights mobil ve masaüstü 100/100/100/100.
